@@ -157,5 +157,46 @@
         });
     </script>
 
+  <div class="holiday-popup" id="holiday-popup" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Życzenia świąteczne">
+    <div class="holiday-popup__content">
+      <img class="holiday-popup__image" src="/assets/img/wigilia-zyczenia-2027.jpg" alt="Świąteczne życzenia od Przychodni Zdrowia w Grabowie nad Pilicą">
+      <button class="holiday-popup__close" type="button" aria-label="Zamknij życzenia">&times;</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const popup = document.getElementById('holiday-popup');
+      const closeButton = popup?.querySelector('.holiday-popup__close');
+      const startDate = new Date('2026-12-01T00:00:00');
+      const endDate = new Date('2027-01-15T23:59:59');
+
+      if (!popup || !closeButton) return;
+
+      const closeHolidayPopup = () => {
+        popup.classList.remove('is-visible');
+        popup.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      closeButton.addEventListener('click', closeHolidayPopup);
+      popup.addEventListener('click', (event) => {
+        if (event.target === popup) closeHolidayPopup();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && popup.classList.contains('is-visible')) closeHolidayPopup();
+      });
+
+      if (new Date() >= startDate && new Date() <= endDate) {
+        window.setTimeout(() => {
+          popup.classList.add('is-visible');
+          popup.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          closeButton.focus();
+        }, 1500);
+      }
+    })();
+  </script>
+
 </body>
 </html>
